@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Site{% endblock %}</title>
+</head>
+<body>
+    <h2>My Todos</h2>
+    <ul>
+    {% for todo in todos %}
+        <li>
+            {{ todo.title }} {% if todo.completed %} completed {% else %} Not Completed {% endif %}
+        </li>
+    {% empty %}
+        <li>No todos yet.</li>
+    {% endfor %}
+</ul>
+</body>
+</html>
+
